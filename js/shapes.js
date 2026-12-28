@@ -194,11 +194,11 @@ function globe(n) {
   });
 }
 
-// 8. A calm, open wave to finish on.
+// 8. A calm, open wave to finish on. It runs off to the right, clear of the contact details.
 function wave(n) {
   const side = Math.ceil(Math.sqrt(n));
   return build(n, (i) => {
-    const x = ((i % side) / side - 0.5) * 6.4, z = (Math.floor(i / side) / side - 0.5) * 5;
+    const x = ((i % side) / side) * 6.4 - 1.8, z = (Math.floor(i / side) / side - 0.5) * 5;
     const y = Math.sin(x * 1.5) * 0.28 + Math.cos(z * 1.7 + x) * 0.3 - 0.4, t = (y + 1) / 1.2;
     return { p: [x, y, z], c: [1, 0.55 + t * 0.38, 0.42 + t * 0.45] };
   });
